@@ -1,0 +1,347 @@
+% MA 811 --- Homework 1
+% Problems 7--11 from Serge Lang, "Algebra", Ch. VI (Galois Theory), p. 322.
+%
+% NOTE: \topicname / \myname / \myrollnumber must be defined BEFORE loading
+% nirav.sty, since the package declares them with \providecommand and uses
+% them for the running headers and the PDF metadata.
+
+\documentclass[11pt]{article}
+
+\newcommand{\topicname}{MA 811: Homework 1}
+\newcommand{\myname}{Nirav Bhattad}
+\newcommand{\myrollnumber}{23B3307}  % uncomment to print roll number
+
+\usepackage{nirav}
+
+% --- Additions on top of nirav.sty ---------------------------------------
+\DeclareMathOperator{\Gal}{Gal}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Sym}{Sym}
+
+% Lang numbers these exercises 7--11; drop the section prefix from the shared
+% theorem counter and start it at 6 so the \begin{problem} boxes reproduce the
+% book's numbering exactly.
+\renewcommand{\thetheorem}{\arabic{theorem}}
+\setcounter{theorem}{6}
+
+\title{\topicname}
+\author{\myname\ifdefined\myrollnumber\ (\myrollnumber)\fi}
+\date{\today}
+% -------------------------------------------------------------------------
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\vspace{0.5cm}
+
+%==========================================================================
+%  PROBLEM 7
+%==========================================================================
+
+\begin{problem}
+\begin{enumerate}[label=(\alph*)]
+  \item Let $K = \Q(\sqrt{a})$ where $a \in \Z$, $a < 0$. Show that $K$ cannot be embedded in a cyclic extension whose degree over $\Q$ is divisible by $4$.
+
+  \item Let $f(X) = X^4 + 30X^2 + 45$. Let $\alpha$ be a root of $f$. Prove that $\Q(\alpha)$ is cyclic of degree $4$ over $\Q$.
+
+  \item Let $f(X) = X^4 + 4X^2 + 2$. Prove that $f$ is irreducible over $\Q$ and that the Galois group is cyclic.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+\begin{enumerate}[label=(\alph*)]
+
+\item A negative integer is not a square in $\Q$, so $X^2 - a$ is irreducible and $[K:\Q] = 2$. Also $\sqrt a = \pm i\sqrt{|a|}$ is imaginary and nonzero. Suppose $K \subseteq L$ with $L/\Q$ cyclic of degree $n$ and $4 \mid n$, and write $G = \Gal(L/\Q) = \langle\sigma\rangle$.
+
+Fix an embedding of $L$ into $\C$. As $L/\Q$ is Galois, $L$ is the splitting field of some $g \in \Q[X]$, hence generated over $\Q$ by the roots of $g$ in $\C$. Conjugation $\iota$ fixes $\Q$ and permutes those roots, so $\iota(L) \subseteq L$; an injective $\Q$-linear map from the finite-dimensional space $L$ to itself is onto. Thus $\tau := \iota|_L \in G$.
+
+For $\rho \in G$, $\rho(\sqrt a)^2 = \rho(a) = a$, so $\rho(\sqrt a) = \varepsilon(\rho)\sqrt a$ with $\varepsilon(\rho) = \pm1$. Rational numbers are fixed by $\rho$, so
+\[
+  (\rho\rho')(\sqrt a) = \rho\big(\varepsilon(\rho')\sqrt a\big) = \varepsilon(\rho)\varepsilon(\rho')\sqrt a ,
+\]
+making $\varepsilon : G \to \{\pm1\}$ a homomorphism. It is not trivial: $\sqrt a \in L \setminus \Q$ and $\Q$ is the fixed field of $G$, so some element of $G$ moves $\sqrt a$. Since $\sigma$ generates $G$, $\varepsilon(\sigma) = -1$ and $\varepsilon(\sigma^{\,j}) = (-1)^{j}$. The elements of sign $-1$ are exactly the odd powers of $\sigma$.
+
+Now $\sqrt a$ is imaginary and nonzero, so $\tau(\sqrt a) = \overline{\sqrt a} = -\sqrt a$, giving $\varepsilon(\tau) = -1$ and $\tau = \sigma^{\,j}$ with $j$ odd. But $\tau^2 = \Id$, so $n \mid 2j$; writing $n = 4m$ gives $2m \mid j$, so $j$ is even.
+
+Contradiction, and no such $L$ exists.
+
+\item Eisenstein with $p = 5$ works for $f(X) = X^4 + 30X^2 + 45$, since $p$ divides $0, 30, 0$ and $45$ while $p^2 = 25 \nmid 45$. So $f$ is irreducible and $[\Q(\alpha):\Q] = 4$. Only even powers of $X$ appear, so put $Y = X^2$ and solve: the roots of $Y^2 + 30Y + 45$ are
+\[
+  \frac{-30 \pm \sqrt{720}}{2} = -15 \pm 6\sqrt5 .
+\]
+Choose $\alpha, \beta$ with $\alpha^2 = -15 + 6\sqrt5$ and $\beta^2 = -15 - 6\sqrt5$; the four roots of $f$ are $\pm\alpha, \pm\beta$.
+
+Notice that $\Q(\alpha)$ already contains $\alpha^2$, hence $\sqrt5$, and of course $-\alpha$. Since $\beta = (\alpha\beta)/\alpha$, the one thing left to check is $\alpha\beta$, and $\alpha^2\beta^2$ is the constant term of $f$:
+\begin{align*}
+  (\alpha\beta)^2 = \alpha^2\beta^2 &= (-15 + 6\sqrt5)(-15 - 6\sqrt5) \\
+                                    &= 225 - 180 = 45 .
+\end{align*}
+So $\alpha\beta = \pm3\sqrt5 \in \Q(\sqrt5) \subseteq \Q(\alpha)$, giving $\beta \in \Q(\alpha)$. All four roots lie in $\Q(\alpha)$, so it is the splitting field of $f$, and (splitting field of a separable polynomial $\implies$ Galois) $\Q(\alpha)/\Q$ is Galois of degree $4$. Write $G = \Gal(\Q(\alpha)/\Q)$, of order $4$. Each $\sigma \in G$ is determined by $\sigma(\alpha)$, which must be one of the four roots, so $\sigma \mapsto \sigma(\alpha)$ is a bijection $G \to \{\pm\alpha, \pm\beta\}$.
+
+A group of order $4$ is cyclic or Klein, so only Klein needs ruling out. Suppose $\sigma^2 = \Id$ for all $\sigma \in G$, and pick $\sigma$ with $\sigma(\alpha) = \beta$. Then $\sigma(\beta) = \sigma^2(\alpha) = \alpha$, so $\sigma$ fixes $\alpha\beta = \pm3\sqrt5$, hence $\sqrt5$, hence $\alpha^2 = -15 + 6\sqrt5$. But then $\sigma(\alpha)^2 = \alpha^2 \implies \sigma(\alpha) = \pm\alpha$, contradicting $\sigma(\alpha) = \beta$ since $\beta^2 \neq \alpha^2$.
+
+So $G$ has an element of order $4$, i.e.\ $G \cong \Z/4\Z$.
+
+\item Eisenstein at $p = 2$ handles $f(X) = X^4 + 4X^2 + 2$: $p$ divides $4$ and $2$, and $p^2 = 4 \nmid 2$. Put $Y = X^2$ again; the roots of $Y^2 + 4Y + 2$ are $-2 \pm \sqrt2$, so take $\alpha^2 = -2 + \sqrt2$ and $\beta^2 = -2 - \sqrt2$. Clearly $\sqrt2 \in \Q(\alpha)$, and the constant term gives
+\begin{align*}
+  (\alpha\beta)^2 = (-2+\sqrt2)(-2-\sqrt2) = 4 - 2 = 2
+    \implies \alpha\beta = \pm\sqrt2 \in \Q(\sqrt2) \subseteq \Q(\alpha) .
+\end{align*}
+The rest of part~(b) now runs word for word for the $2^{\text{nd}}$ part here. We get $\beta \in \Q(\alpha)$, so $\Q(\alpha)$ is the splitting field and $|G| = 4$; and if every element of $G$ had order at most $2$, an element $\sigma$ with $\sigma(\alpha) = \beta$ would fix $\alpha\beta = \pm\sqrt2$, hence $\sqrt2$, hence $\alpha^2 = -2 + \sqrt2$, forcing $\sigma(\alpha) = \pm\alpha$. So $G \cong \Z/4\Z$, which is cyclic.
+
+\end{enumerate}
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 8
+%==========================================================================
+
+\begin{problem}
+Let $f(X) = X^4 + aX^2 + b$ be an irreducible polynomial over $\Q$, with roots $\pm\alpha$, $\pm\beta$, and splitting field $K$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $\Gal(K/\Q)$ is isomorphic to a subgroup of $D_8$ (the non-abelian group of order $8$ other than the quaternion group), and thus is isomorphic to one of the following:
+        \begin{enumerate}[label=(\roman*)]
+          \item $\Z/4\Z$
+          \item $\Z/2\Z \times \Z/2\Z$
+          \item $D_8$.
+        \end{enumerate}
+
+  \item Show that the first case happens if and only if
+        \[
+          \frac{\alpha}{\beta} - \frac{\beta}{\alpha} \in \Q .
+        \]
+        Case (ii) happens if and only if $\alpha\beta \in \Q$ or $\alpha^2 - \beta^2 \in \Q$. Case (iii) happens otherwise. (Actually, in (ii), the case $\alpha^2 - \beta^2 \in \Q$ cannot occur. It corresponds to a subgroup $D_8 \subset S_4$ which is isomorphic to $\Z/2\Z \times \Z/2\Z$, but is not transitive on $\{1,2,3,4\}$.)
+
+  \item Find the splitting field $K$ in $\C$ of the polynomial
+        \[
+          X^4 - 4X^2 - 1 .
+        \]
+        Determine the Galois group of this splitting field over $\Q$, and describe fully the lattices of subfields and of subgroups of the Galois group.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Irreducible over characteristic $0 \implies f$ separable, so $\pm\alpha, \pm\beta$ are distinct. Comparing coefficients in $f = (X^2-\alpha^2)(X^2-\beta^2)$ gives $\alpha^2+\beta^2 = -a$ and $\alpha^2\beta^2 = b$, and $b \neq 0$ since otherwise $X$ would divide $f$. Put
+\[
+  u := \alpha\beta, \qquad v := \alpha^2 - \beta^2, \qquad \theta := \frac{\alpha}{\beta} - \frac{\beta}{\alpha} = \frac{v}{u} ,
+\]
+so that
+\begin{align*}
+  u^2 &= \alpha^2\beta^2 = b, \\
+  v^2 &= (\alpha^2+\beta^2)^2 - 4\alpha^2\beta^2 = a^2 - 4b =: d, \\
+  \theta^2 &= v^2/u^2 = d/b .
+\end{align*}
+None of $u, v, d$ is zero, since $b \neq 0$ and $\alpha^2 \neq \beta^2$. Nor is $d$ a square in $\Q$: if it were, $\alpha^2 = \tfrac12(-a+\sqrt d)$ would be rational and $X^2-\alpha^2$ a proper rational factor of $f$. Write $K = \Q(\alpha,\beta)$, $G = \Gal(K/\Q)$.
+
+\begin{enumerate}[label=(\alph*)]
+
+\item Put the roots at the corners of a square in the cyclic order $\alpha, \beta, -\alpha, -\beta$, so the diagonals are $\{\alpha,-\alpha\}$ and $\{\beta,-\beta\}$. Since $\sigma(-\gamma) = -\sigma(\gamma)$, each $\sigma \in G$ sends a $\pm$ pair to a $\pm$ pair, so the permutation it induces on the corners preserves the diagonals. Exactly $2^3 = 8$ permutations do this: choose the image of $\{\alpha,-\alpha\}$, then of $\alpha$ inside it, then of $\beta$ in the other diagonal. The square's $8$ symmetries are among them, so the sets agree. $K$ is generated by the roots, so $\sigma$ is determined by its permutation and $G$ embeds in the symmetry group $D_8$ of the square.
+
+Hence $|G| \leq 8$; and $\Q(\alpha) \subseteq K$ has degree $4$, so $4 \mid |G|$. Thus $|G| \in \{4, 8\}$. If $|G| = 8$ then $G = D_8$, case (iii). Otherwise $G$ is one of the three subgroups of order $4$:
+\begin{itemize}
+  \item $R = \langle r\rangle$, the rotations, $r : \alpha \mapsto \beta,\ \beta \mapsto -\alpha$; cyclic, case (i).
+  \item $V = \{\Id, r^2, t_1, t_2\}$, reflections in the edge-midpoint mirrors: $t_1 : \alpha \mapsto \beta,\ \beta \mapsto \alpha$ and $t_2 : \alpha \mapsto -\beta,\ \beta \mapsto -\alpha$.
+  \item $W = \{\Id, r^2, s_1, s_2\}$, reflections in the diagonals: $s_1 : \alpha \mapsto \alpha,\ \beta \mapsto -\beta$ and $s_2 : \alpha \mapsto -\alpha,\ \beta \mapsto \beta$.
+\end{itemize}
+Both $V$ and $W$ are Klein four-groups, case (ii), so $G$ is always one of (i), (ii), (iii). Two facts for part~(b): $G$ is transitive on the roots, since irreducibility gives a $\Q$-isomorphism $\Q(\gamma) \to \Q(\gamma')$ between any two roots and it extends to $K$; and $W$ is not, its orbit of $\alpha$ being $\{\alpha,-\alpha\}$. So $G \neq W$.
+
+\item For $\sigma \in G$, $\sigma(u)^2 = \sigma(u^2) = u^2 \implies \sigma(u) = \pm u$, and likewise for $v$ and $\theta$. Write $\sigma(\alpha) = \varepsilon\gamma$ and $\sigma(\beta) = \eta\gamma'$ with signs $\varepsilon, \eta$ and $\{\gamma,\gamma'\} = \{\alpha,\beta\}$. Then $\sigma(u) = \varepsilon\eta\,\gamma\gamma' = \varepsilon\eta\,u$, so $\sigma$ fixes $u$ iff $\varepsilon = \eta$, which happens for $\Id, r^2, t_1, t_2$. For $v$: either $\sigma$ keeps both diagonals, so $\alpha^2, \beta^2$ stay put and $v$ is fixed, or it swaps them, so $\alpha^2, \beta^2$ trade places and $v$ changes sign; the first case is $\Id, r^2, s_1, s_2$. And $\theta = v/u$ is fixed iff $\sigma$ treats $u$ and $v$ alike: the rotations do, as $\Id, r^2$ fix both and $r, r^3$ negate both, while each reflection negates exactly one. Collecting,
+\[
+  \{\sigma : \sigma(u) = u\} = V, \qquad \{\sigma : \sigma(v) = v\} = W, \qquad \{\sigma : \sigma(\theta) = \theta\} = R .
+\]
+
+$K/\Q$ is Galois, so a number in $K$ is rational iff all of $G$ fixes it. Each of $R, V, W$ has $4$ elements while $|G| \geq 4$, so $G$ lying inside one of them forces equality. Therefore
+\[
+  \theta \in \Q \iff G = R, \qquad \alpha\beta \in \Q \iff G = V, \qquad \alpha^2-\beta^2 \in \Q \iff G = W .
+\]
+$R$ is the only cyclic subgroup of order $4$ in $D_8$, so the first is case (i), as required; the second is case (ii). The third never happens, since $G$ is transitive and $W$ is not, which is Lang's parenthetical claim. If neither $\theta$ nor $u$ is rational, $|G| = 8$, case (iii).
+
+A number with rational square is rational iff that square is a square in $\Q$, so all of this reduces to a test on $a$ and $b$:
+\[
+  \text{(i)} \iff \theta^2 = \frac{a^2-4b}{b} \in (\Q^\times)^2 \iff b(a^2-4b) \in (\Q^\times)^2 ,
+  \qquad
+  \text{(ii)} \iff b \in (\Q^\times)^2 ,
+\]
+the middle step on multiplying by $b^2$. Both cannot hold, else $d = a^2-4b$ would be a square.
+
+\item Here $a = -4$, $b = -1$, $d = 20$. The roots of $Y^2-4Y-1$ are $2 \pm \sqrt5$, with product $-1$, so take
+\[
+  \alpha = \sqrt{2+\sqrt5} \in \R_{>0}, \qquad \beta = \frac{i}{\alpha} ,
+\]
+giving $\beta^2 = -1/(2+\sqrt5) = 2-\sqrt5$ and $u = \alpha\beta = i$. Thus $\alpha$ is real and $\beta$ purely imaginary.
+
+$f$ is irreducible: it has no rational root, as $\alpha^2 = 2+\sqrt5$ is irrational and $\beta$ is not real; and a splitting into two monic rational quadratics pairs up the roots, so a factor would be $X^2-(2+\sqrt5)$, $X^2-(2-\sqrt5)$ or $X^2 \mp (\alpha+\beta)X \pm i$, none with rational coefficients. By (b), $b = -1$ is not a square, and $b(a^2-4b) = -20 < 0$ is not one either. Neither (i) nor (ii) holds, so
+\[
+  G \cong D_8, \qquad [K:\Q] = 8 .
+\]
+
+Since $\alpha\beta = i$, $\beta = i/\alpha$ and $\sqrt5 = \alpha^2-2$, the splitting field is
+\[
+  K = \Q(\alpha,\beta) = \Q(\alpha, i) = \Q\big(\sqrt{2+\sqrt5},\ i\,\big),
+\]
+and the degrees agree: $[\Q(\alpha):\Q] = 4$ and $[K:\Q(\alpha)] = 2$, since $\Q(\alpha) \subset \R$ but $i \notin \R$.
+
+Every symmetry of the square is therefore an automorphism. Take $r : \alpha \mapsto \beta,\ \beta \mapsto -\alpha$ and let $\tau$ be complex conjugation on $K$, so $G = \langle r,\tau\rangle$ with $r^4 = \tau^2 = \Id$ and $\tau r \tau = r^{-1}$. Using $r(i) = r(\alpha\beta) = \beta(-\alpha) = -i$ and $r(\sqrt5) = \beta^2-2 = -\sqrt5$,
+\[
+  r : \alpha \mapsto \beta,\ \beta \mapsto -\alpha,\ i \mapsto -i,\ \sqrt5 \mapsto -\sqrt5, \qquad
+  \tau : \alpha \mapsto \alpha,\ \beta \mapsto -\beta,\ i \mapsto -i,\ \sqrt5 \mapsto \sqrt5 ,
+\]
+and the other six elements follow by composing.
+
+\textbf{Subgroups.} $D_8$ has ten. Besides $\{1\}$ and $D_8$ there are five of order $2$, the centre $\langle r^2\rangle$ with $\langle\tau\rangle, \langle r^2\tau\rangle, \langle r\tau\rangle, \langle r^3\tau\rangle$; and three of order $4$, namely $\langle r\rangle$, $\langle r^2,\tau\rangle = \{\Id, r^2, \tau, r^2\tau\}$ and $\langle r^2,r\tau\rangle = \{\Id, r^2, r\tau, r^3\tau\}$. Each of order $4$ contains the centre; besides that, $\langle r^2,\tau\rangle$ contains $\langle\tau\rangle$ and $\langle r^2\tau\rangle$, $\langle r^2,r\tau\rangle$ contains $\langle r\tau\rangle$ and $\langle r^3\tau\rangle$, and the cyclic $\langle r\rangle$ contains nothing else.
+
+\textbf{Subfields.} The correspondence reverses inclusions, with $[K:L] = |\Gal(K/L)|$, so there are ten subfields: $\Q$, three quadratic, five quartic, and $K$. From the index-$2$ subgroups: $\langle r\rangle$ negates both $i$ and $\sqrt5$, so it fixes $i\sqrt5$ and gives $\Q(\sqrt{-5}\,)$; $\langle r^2,\tau\rangle$ fixes $\sqrt5$, giving $\Q(\sqrt5\,)$; $\langle r^2,r\tau\rangle$ fixes $i$, giving $\Q(i)$. From the order-$2$ subgroups:
+\begin{itemize}
+  \item $r^2 : \alpha \mapsto -\alpha,\ i \mapsto i$, so $\langle r^2\rangle$ fixes $i$ and $\sqrt5$: fixed field $\Q(i,\sqrt5\,)$.
+  \item $\langle\tau\rangle$ fixes the real elements: $K \cap \R = \Q(\alpha) = \Q\big(\sqrt{2+\sqrt5}\,\big)$.
+  \item $r^2\tau : \alpha \mapsto -\alpha,\ i \mapsto -i$ fixes $i\alpha$, and $(i\alpha)^2 = -(2+\sqrt5)$: $\Q(i\alpha) = \Q\big(\sqrt{-2-\sqrt5}\,\big)$.
+  \item $r\tau : \alpha \mapsto \beta,\ \beta \mapsto \alpha$ fixes $\alpha+\beta$, and $(\alpha+\beta)^2 = \alpha^2+\beta^2+2\alpha\beta = 4+2i$: $\Q\big(\sqrt{4+2i}\,\big)$.
+  \item $r^3\tau : \alpha \mapsto -\beta,\ \beta \mapsto -\alpha$ fixes $\alpha-\beta$, and $(\alpha-\beta)^2 = 4-2i$: $\Q\big(\sqrt{4-2i}\,\big)$.
+\end{itemize}
+Inclusions mirror the reversed containments: $\Q$ lies in all three quadratic fields, all five quartic fields lie in $K$, and in between, $\Q(\sqrt5\,)$ lies in $\Q(\alpha)$, $\Q(i\alpha)$, $\Q(i,\sqrt5\,)$; $\Q(\sqrt{-5}\,)$ in $\Q(i,\sqrt5\,)$ alone; $\Q(i)$ in $\Q(i,\sqrt5\,)$, $\Q(\alpha+\beta)$, $\Q(\alpha-\beta)$.
+
+The normal subgroups are $\{1\}$, the centre, the three of index $2$, and $D_8$, so the subextensions Galois over $\Q$ are $\Q$, $\Q(\sqrt5\,)$, $\Q(\sqrt{-5}\,)$, $\Q(i)$, $\Q(i,\sqrt5\,)$ and $K$. Conjugating by $r$ swaps $\langle\tau\rangle$ with $\langle r^2\tau\rangle$ and $\langle r\tau\rangle$ with $\langle r^3\tau\rangle$, so those four are not normal: $\Q(\alpha), \Q(i\alpha)$ are conjugate quartic fields, not Galois over $\Q$, and the same for $\Q(\alpha+\beta), \Q(\alpha-\beta)$.
+
+\end{enumerate}
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 9
+%==========================================================================
+
+\begin{problem}
+Let $K$ be a finite separable extension of a field $k$, of prime degree $p$. Let $\theta \in K$ be such that $K = k(\theta)$, and let $\theta_1, \dots, \theta_p$ be the conjugates of $\theta$ over $k$ in some algebraic closure. Let $\theta = \theta_1$. If $\theta_2 \in k(\theta)$, show that $K$ is Galois and in fact cyclic over $k$.
+\end{problem}
+
+\begin{solution}
+Let $g \in k[X]$ be the minimal polynomial of $\theta$ over $k$. As $K = k(\theta)$ and $[K:k] = p$, $\deg g = p$, and separability makes its roots $\theta_1 = \theta, \dots, \theta_p$ in a fixed algebraic closure $\bar k$ distinct. Because $g(\theta_2) = 0$, sending $X \mapsto \theta_2$ gives a $k$-algebra homomorphism
+\[
+  \sigma : K = k[X]/(g) \longrightarrow \bar k, \qquad \sigma(\theta) = \theta_2 .
+\]
+Its image $k(\theta_2)$ lies inside $K$ by hypothesis and has degree $p$ over $k$, since $\theta_2$ is a root of the same irreducible $g$. So $k(\theta_2) = K$ and $\sigma \in \Aut(K/k)$. It is not the identity, the roots of $g$ being distinct and $\sigma(\theta) = \theta_2 \neq \theta$.
+
+An element of $\Aut(K/k)$ is pinned down by where it sends $\theta$, and that image must be one of the at most $p$ roots of $g$ lying in $K$. So $|\Aut(K/k)| \leq p$. Let $m > 1$ be the order of $\sigma$, so $m \leq p$.
+
+The orbit $\theta, \sigma\theta, \dots, \sigma^{m-1}\theta$ has $m$ distinct entries: if $\sigma^{i}\theta = \sigma^{j}\theta$ with $0 \leq i < j < m$, then $\sigma^{j-i}$ fixes $\theta$, hence all of $k(\theta) = K$, hence is the identity, impossible for $0 < j-i < m$. Each entry is a root of $g$, since applying $\sigma^{i}$ to $g(\theta) = 0$ leaves the coefficients of $g$ alone.
+
+Let $F := \{x \in K : \sigma(x) = x\}$, a field between $k$ and $K$. Then $[K:F]\,[F:k] = p$, and $F \neq K$ as $\sigma$ moves $\theta$, so $[K:F] > 1$. Primality forces $[K:F] = p$ and $F = k$.
+
+Now build the polynomial whose roots are exactly that orbit,
+\[
+  h(X) := \prod_{j=0}^{m-1}\big(X - \sigma^{j}\theta\big) .
+\]
+Applying $\sigma$ permutes the factors cyclically, so it leaves every coefficient of $h$ alone, and coefficients fixed by $\sigma$ lie in $F = k$. So $h \in k[X]$ is monic with $h(\theta) = 0$, whence $g \mid h$ and
+\[
+  p = \deg g \leq \deg h = m \leq p .
+\]
+
+Therefore $m = p$ and $h = g$.
+
+The roots of $g$ are then the $p$ elements $\theta, \sigma\theta, \dots, \sigma^{p-1}\theta$, all inside $K$, so $K$ is the splitting field over $k$ of the separable $g$; normal $+$ separable $\implies$ Galois. And $|\Aut(K/k)| \leq p$ while $\langle\sigma\rangle$ already supplies $p$ elements, so
+\[
+  \Gal(K/k) = \langle\sigma\rangle \cong \Z/p\Z ,
+\]
+which is cyclic.
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 10
+%==========================================================================
+
+\begin{problem}
+Let $f(X) \in \Q[X]$ be a polynomial of degree $n$, and let $K$ be a splitting field of $f$ over $\Q$. Suppose that $\Gal(K/\Q)$ is the symmetric group $S_n$ with $n > 2$.
+\begin{enumerate}[label=(\alph*)]
+  \item Show that $f$ is irreducible over $\Q$.
+  \item If $\alpha$ is a root of $f$, show that the only automorphism of $\Q(\alpha)$ is the identity.
+  \item If $n \geq 4$, show that $\alpha^n \notin \Q$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+Put $G := \Gal(K/\Q)$, so $|G| = n!$. Let $R \subseteq K$ be the set of \emph{distinct} roots of $f$ and $m := |R| \leq n$. Since $K$ is generated over $\Q$ by $R$, an element of $G$ fixing every root is the identity, so restriction embeds $G$ into $\Sym(R)$. Counting,
+\[
+  n! = |G| \leq |\Sym(R)| = m! \leq n! ,
+\]
+so $m = n$ and the embedding is onto. Two consequences: $f$ has $n$ distinct roots, so it is separable, and $G$ acts on them as the \emph{full} symmetric group. Note also $n \geq 3$.
+
+\begin{enumerate}[label=(\alph*)]
+
+\item A full symmetric group is transitive, so $G$ carries any root to any other. Take $\alpha \in R$ with monic minimal polynomial $g \in \Q[X]$, so $g \mid f$. For $\sigma \in G$, $g(\sigma\alpha) = \sigma(g(\alpha)) = 0$, as $\sigma$ fixes the coefficients of $g$. By transitivity the orbit of $\alpha$ is all of $R$, so all $n$ roots of $f$ are roots of $g$ and $\deg g \geq n = \deg f$. With $g \mid f$ this gives $f = c\,g$, where $c \in \Q^\times$ is the leading coefficient of $f$. $g$ is irreducible, hence so is $f$.
+
+\item Let $\alpha \in R$ and let $\psi$ be any field automorphism of $\Q(\alpha)$. It fixes $1$, hence $\Z$, hence $\Q$ pointwise, so it is automatically a $\Q$-automorphism. Applying $\psi$ to $f(\alpha) = 0$ shows $\psi(\alpha)$ is again a root of $f$ lying in $\Q(\alpha)$.
+
+\begin{claim*}
+$\alpha$ is the only root of $f$ lying in $\Q(\alpha)$.
+\end{claim*}
+
+\begin{proof}
+Suppose $\gamma \in \Q(\alpha)$ is a root of $f$ with $\gamma \neq \alpha$. As $\Q(\alpha) = \Q[\alpha]$, write $\gamma = P(\alpha)$ with $P \in \Q[X]$. Then any $\sigma \in G$ fixing $\alpha$ also fixes $\gamma$:
+\[
+  \sigma(\gamma) = \sigma\big(P(\alpha)\big) = P\big(\sigma(\alpha)\big) = P(\alpha) = \gamma .
+\]
+But $G$ acts as the full symmetric group on the $n \geq 3$ roots, so there is a third root $\delta \notin \{\alpha,\gamma\}$, and some $\sigma \in G$ induces the transposition swapping $\gamma$ and $\delta$. That $\sigma$ fixes $\alpha$ but sends $\gamma$ to $\delta \neq \gamma$, a contradiction.
+\end{proof}
+
+Hence $\psi(\alpha) = \alpha$, and $\Q(\alpha) = \Q[\alpha]$ is generated by $\alpha$ over $\Q$, so $\psi = \Id$.
+
+\item Let $n \geq 4$ and suppose $\alpha^n = c \in \Q$. Clearly $\alpha \neq 0$, since otherwise $X \mid f$, which is irreducible of degree $n \geq 4$ by (a); so $c \neq 0$ too. By (a), $[\Q(\alpha):\Q] = \deg f = n$, so the minimal polynomial of $\alpha$ has degree $n$. But $X^n - c$ is monic of degree $n$ and kills $\alpha$, so it \emph{is} that minimal polynomial and $f = a_n(X^n - c)$, with $a_n$ the leading coefficient of $f$.
+
+If $\gamma$ is any root of $f$, then $(\gamma/\alpha)^n = 1$, so $\gamma = \alpha\zeta^{\,j}$ for some $j$, where $\zeta$ is a primitive $n$-th root of unity (in characteristic $0$ the $n$-th roots of unity form a cyclic group of order $n$). As $f$ has $n$ distinct roots, they are exactly $\alpha, \alpha\zeta, \dots, \alpha\zeta^{\,n-1}$, so
+\[
+  K = \Q\big(\alpha, \alpha\zeta, \dots, \alpha\zeta^{\,n-1}\big) = \Q(\alpha,\zeta) ,
+\]
+recovering $\zeta$ as $(\alpha\zeta)/\alpha$. The minimal polynomial of $\zeta$ over $\Q(\alpha)$ divides its minimal polynomial over $\Q$, so $[K:\Q(\alpha)] \leq [\Q(\zeta):\Q] = \varphi(n)$ and
+\begin{align*}
+  n! = [K:\Q] &\leq [\Q(\alpha):\Q]\cdot[\Q(\zeta):\Q] \\
+              &= n\,\varphi(n) \leq n(n-1) .
+\end{align*}
+For $n \geq 4$ that is false, since $n! = n(n-1)(n-2)! \geq 2n(n-1) > n(n-1)$. So $\alpha^n \notin \Q$.
+
+\end{enumerate}
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 11
+%==========================================================================
+
+\begin{problem}
+A polynomial $f(X)$ is said to be \textbf{reciprocal} if whenever $\alpha$ is a root, then $1/\alpha$ is also a root. We suppose that $f$ has coefficients in a real subfield $k$ of the complex numbers. If $f$ is irreducible over $k$, and has a nonreal root of absolute value $1$, show that $f$ is reciprocal of even degree.
+\end{problem}
+
+\begin{solution}
+Write $n := \deg f$ and $f(X) = \sum_{i=0}^{n} a_i X^i$ with $a_i \in k$ and $a_n \neq 0$. Let $\alpha \in \C \setminus \R$ be a root of $f$ with $|\alpha| = 1$. Since $k \subseteq \C$, the characteristic of $k$ is $0$. The coefficients are real, so
+\begin{align*}
+  f(\bar\alpha) &= \sum_{i=0}^{n} a_i \bar\alpha^{\,i} = \overline{\sum_{i=0}^{n} a_i \alpha^{i}} = \overline{f(\alpha)} = 0 , \\
+  |\alpha| = 1 &\implies \alpha\bar\alpha = 1 \implies \bar\alpha = 1/\alpha .
+\end{align*}
+Hence $1/\alpha$ is a root of $f$.
+
+Notice also that $a_0 \neq 0$: otherwise $X \mid f$, and irreducibility would force $f = a_1 X$, whose only root is $0$, contradicting the existence of the nonreal root $\alpha$. So no root of $f$ is $0$, and inverting roots always makes sense.
+
+Consider the reversed polynomial
+\[
+  f^{*}(X) := X^{n} f(1/X) = \sum_{i=0}^{n} a_i X^{\,n-i} \in k[X] ,
+\]
+which really does have degree $n$, its leading coefficient being $a_0 \neq 0$, and whose roots are the inverses of the roots of $f$. Now $f^{*}(\alpha) = \alpha^{n} f(1/\alpha) = 0$, so $f$ and $f^{*}$ share the root $\alpha$. Let $m_\alpha \in k[X]$ be the minimal polynomial of $\alpha$ over $k$. Irreducibility gives $f = a_n m_\alpha$ with $\deg m_\alpha = n$, and $m_\alpha \mid f^{*}$, which also has degree $n$. Comparing leading coefficients, $f^{*} = a_0 m_\alpha$, and therefore
+\[
+  f^{*} = c\,f, \qquad c := \frac{a_0}{a_n} \in k^{\times}. \tag{$\ast$}
+\]
+
+Take any root $\gamma$ of $f$. We know $\gamma \neq 0$, and $(\ast)$ gives $\gamma^{n} f(1/\gamma) = f^{*}(\gamma) = c f(\gamma) = 0$. Dividing by $\gamma^n \neq 0$ leaves $f(1/\gamma) = 0$.
+
+So $1/\gamma$ is a root, and $f$ is reciprocal.
+
+It remains to see that $n$ is even. Characteristic $0$ and irreducibility make $f$ separable, so it has exactly $n$ distinct roots in $\C$. The map $\gamma \mapsto 1/\gamma$ sends this set to itself and is its own inverse, so it splits the roots into pairs $\{\gamma, 1/\gamma\}$, possibly with fixed points left over. A fixed point satisfies $\gamma = 1/\gamma \iff \gamma = \pm1$. But $f$ has a nonreal root, so $\deg f \geq 2$, and an irreducible polynomial of degree at least $2$ has no root in $k$; since $\pm1 \in k$, neither of them is a root. There are no fixed points, the $n$ roots fall into pairs, and $n$ is even.
+\end{solution}
+
+\end{document}

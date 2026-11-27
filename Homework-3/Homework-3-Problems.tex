@@ -1,0 +1,282 @@
+% MA 811, Homework 3.  Atiyah--Macdonald, Ch. 9: Ex. 6, 7, 8, 9; Ch. 10: Ex. 2, 4.
+% \topicname, \myname, \myrollnumber go before \usepackage{nirav}.
+
+\documentclass[11pt]{article}
+
+\newcommand{\topicname}{MA 811: Homework 3}
+\newcommand{\myname}{Nirav Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+
+\usepackage{nirav}
+
+\DeclareMathOperator{\Ann}{Ann}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fc}{\mathfrak{c}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+
+% Match Atiyah--Macdonald's numbering of the exercises.
+\renewcommand{\thetheorem}{9.\arabic{theorem}}
+\setcounter{theorem}{5}
+
+\title{\topicname}
+\author{\myname\ifdefined\myrollnumber\ (\myrollnumber)\fi}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+% Throughout, ``A--M'' refers to Atiyah--Macdonald. In a Dedekind domain $A$ the nonzero primes are exactly the maximal ideals, and $A_\fp$ is a DVR for every nonzero prime $\fp$ (A--M 9.3). The ideals of a DVR with maximal ideal $(\pi)$ are $0$ and the $(\pi^n)$, $n \ge 0$.
+
+%==========================================================================
+%  PROBLEM 9.6
+%==========================================================================
+
+\begin{problem}
+Let $M$ be a finitely generated torsion module ($\neq 0$) over a Dedekind domain $A$. Prove that $M$ is uniquely representable as a finite direct sum of modules $A/\fp_i^{n_i}$, where the $\fp_i$ are nonzero prime ideals of $A$.
+\end{problem}
+
+\begin{solution}
+The hint says to pass to the local rings $A_\fp$, which are PIDs. To come back from $A_\fp$ to $A$ we need one lemma.
+
+% The lemma shares the theorem counter; label it "A" and undo the step so
+% the problem numbering stays in line with the book.
+\begingroup
+\renewcommand{\thetheorem}{A}
+\begin{lemma}\label{lem:local}
+Let $\fm$ be a maximal ideal of a ring $A$ and $N$ an $A$-module with $\fm^n N = 0$ for some $n \ge 1$.
+\begin{enumerate}[label=(\alph*)]
+  \item The canonical map $N \to N_\fm$ is an isomorphism.
+  \item $N_{\fm'} = 0$ for every maximal ideal $\fm' \neq \fm$.
+\end{enumerate}
+\end{lemma}
+\endgroup
+\addtocounter{theorem}{-1}
+
+\begin{proof}
+(a) Let $s \notin \fm$. Since $\fm$ is maximal, $1 = m + sa$ with $m \in \fm$, $a \in A$, so $1 = (m + sa)^n$. Every term of this expansion except $m^n$ contains the factor $s$, so $1 = u + st$ with $u = m^n \in \fm^n$ and $t \in A$. On $N$, $u$ acts as $0$, so $st$ acts as the identity and $s$ acts bijectively with inverse $t$. Hence $N \to N_\fm$ is injective (if $sx = 0$ then $x = 0$) and surjective ($x/s = tx/1$, because $x - stx = ux = 0$).
+(b) Pick $s \in \fm \setminus \fm'$. Then $s^n \in \fm^n$ kills $N$ and $s^n \notin \fm'$, so $x/r = s^n x/(s^n r) = 0$ in $N_{\fm'}$.
+\end{proof}
+
+Applied to $N = A/\fm^n$, part (a) gives $A/\fm^n \cong (A/\fm^n)_\fm = A_\fm/\fm^n A_\fm$, and this map is a ring isomorphism.
+
+\emph{Existence.} Let $\fa = \Ann(M)$. If $m_1, \dots, m_r$ generate $M$ and $a_i \neq 0$ kills $m_i$, then $a_1 \cdots a_r \neq 0$ kills $M$, so $\fa \neq 0$; and $\fa \neq A$ since $M \neq 0$. Factor
+\[
+  \fa = \fp_1^{e_1} \cdots \fp_s^{e_s}
+\]
+with distinct nonzero primes $\fp_i$ (A--M 9.4). A maximal ideal $\fm \supseteq \fa$ contains some $\fp_i$, hence equals it.
+
+\begin{itemize}
+  \item If $\fm$ is maximal and not one of the $\fp_i$, then some $a \in \fa \setminus \fm$ kills $M$ and is a unit in $A_\fm$, so $M_\fm = 0$.
+  \item $\fp_i^{e_i}$ kills $M_{\fp_i}$. Indeed, $\prod_{j \neq i} \fp_j^{e_j} \not\subseteq \fp_i$ (else $\fp_i$ would contain some $\fp_j$, $j \ne i$), so pick $t$ in this product with $t \notin \fp_i$. For $a \in \fp_i^{e_i}$ we have $ta \in \fa$, so $a \cdot (x/s) = tax/(ts) = 0$.
+\end{itemize}
+
+Now consider
+\[
+  \varphi : M \longrightarrow \bigoplus_{i=1}^s M_{\fp_i}, \qquad x \longmapsto (x/1, \dots, x/1).
+\]
+It is enough to check that $\varphi_\fm$ is an isomorphism for every maximal $\fm$ (A--M 3.9). By the second bullet and Lemma~\ref{lem:local} applied to $N = M_{\fp_i}$, we get $(M_{\fp_i})_\fm = 0$ for $\fm \neq \fp_i$, and $M_{\fp_i} \to (M_{\fp_i})_{\fp_i}$ is an isomorphism. So:
+\begin{itemize}
+  \item if $\fm$ is not a $\fp_i$, both sides of $\varphi_\fm$ are $0$ (first bullet);
+  \item if $\fm = \fp_j$, $\varphi_\fm$ is the map $M_{\fp_j} \to (M_{\fp_j})_{\fp_j}$, $x/s \mapsto (x/1)/s$. Since $(x/1)/s = (x/s)/1$, this is the canonical map, which is an isomorphism.
+\end{itemize}
+So $M \cong \bigoplus_i M_{\fp_i}$.
+
+Each $M_{\fp_i}$ is a finitely generated module over the DVR $A_{\fp_i}$, killed by the nonzero ideal $\fp_i^{e_i} A_{\fp_i}$. Let $\pi_i$ generate $\fp_i A_{\fp_i}$. By the structure theorem over a PID there is no free part, and
+\[
+  M_{\fp_i} \cong \bigoplus_{j=1}^{r_i} A_{\fp_i}/(\pi_i^{n_{ij}}) = \bigoplus_{j=1}^{r_i} A_{\fp_i}/\fp_i^{n_{ij}} A_{\fp_i}, \qquad n_{ij} \ge 1 .
+\]
+This is also an isomorphism of $A$-modules, and $A_{\fp_i}/\fp_i^{n} A_{\fp_i} \cong A/\fp_i^{n}$ by Lemma~\ref{lem:local}. Therefore
+\[
+  M \cong \bigoplus_{i=1}^s \bigoplus_{j=1}^{r_i} A/\fp_i^{n_{ij}} .
+\]
+
+\emph{Uniqueness.} Suppose $M \cong \bigoplus_{k=1}^t A/\fq_k^{m_k}$ with nonzero primes $\fq_k$ and $m_k \ge 1$. Fix a nonzero prime $\fp$ and localize at it. By Lemma~\ref{lem:local}, $(A/\fq_k^{m_k})_\fp = 0$ if $\fq_k \neq \fp$, and $(A/\fp^{m})_\fp = A_\fp/(\pi^{m})$ where $\fp A_\fp = (\pi)$. So
+\[
+  M_\fp \cong \bigoplus_{k\,:\,\fq_k = \fp} A_\fp/(\pi^{m_k}) .
+\]
+By the uniqueness part of the structure theorem over the PID $A_\fp$, the multiset $\{ m_k : \fq_k = \fp \}$ is determined by $M_\fp$, hence by $M$. As $\fp$ was arbitrary, $M$ determines the multiset of pairs $(\fq_k, m_k)$, which is the uniqueness claim.
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 9.7
+%==========================================================================
+
+\begin{problem}
+Let $A$ be a Dedekind domain and $\fa \neq 0$ an ideal in $A$. Show that every ideal in $A/\fa$ is principal. Deduce that every ideal in $A$ can be generated by at most $2$ elements.
+\end{problem}
+
+\begin{solution}
+If $\fa = A$ then $A/\fa = 0$ and there is nothing to prove. Otherwise write $\fa = \fp_1^{e_1} \cdots \fp_s^{e_s}$ with distinct nonzero primes $\fp_i$. For $i \neq j$ no maximal ideal contains both $\fp_i^{e_i}$ and $\fp_j^{e_j}$ (it would contain $\fp_i$ and $\fp_j$, and so equal both), so these ideals are pairwise coprime. By the Chinese Remainder Theorem (A--M 1.10),
+\[
+  A/\fa \cong A/\fp_1^{e_1} \times \dots \times A/\fp_s^{e_s} .
+\]
+
+\emph{Ideals of a product.} An ideal $I$ of $R_1 \times \dots \times R_s$ equals $I_1 \times \dots \times I_s$, where $I_i$ is the projection of $I$ to $R_i$: multiplying an element of $I$ by the idempotent $(0,\dots,1,\dots,0)$ keeps it in $I$. If each $I_i = (c_i)$, then $I = \big((c_1, \dots, c_s)\big)$. So it suffices that every ideal of each $A/\fp^e$ is principal.
+
+\emph{Each factor.} By Lemma~\ref{lem:local} (Problem 9.6), $A/\fp^e \cong A_\fp/\fp^e A_\fp$ as rings. The ideals of this quotient are images of ideals of $A_\fp$. Since $A_\fp$ is a DVR, those ideals are principal, and so are their images.
+
+\emph{Two generators.} Let $\fb$ be an ideal of $A$. If $\fb = 0$ it is generated by $0$. Otherwise pick $b \in \fb$, $b \neq 0$. By the first part the ideal $\fb/(b)$ of $A/(b)$ is principal, say generated by $\bar c$ with $c \in \fb$. Then $\fb = (b, c)$: clearly $(b,c) \subseteq \fb$, and for $x \in \fb$ we have $\bar x = \bar r \bar c$ for some $r \in A$, so $x - rc \in (b)$ and $x \in (b,c)$.
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 9.8
+%==========================================================================
+
+\begin{problem}
+Let $\fa, \fb, \fc$ be ideals in a Dedekind domain $A$. Prove that
+\[
+  \fa \cap (\fb + \fc) = (\fa \cap \fb) + (\fa \cap \fc), \qquad \fa + (\fb \cap \fc) = (\fa + \fb) \cap (\fa + \fc).
+\]
+\end{problem}
+
+\begin{solution}
+\emph{Reduction to local rings.} If $I, J$ are ideals of $A$ with $I_\fm = J_\fm$ for every maximal $\fm$, then $I = J$. Indeed $\big((I+J)/I\big)_\fm = (I_\fm + J_\fm)/I_\fm = 0$ for all $\fm$, so $(I+J)/I = 0$ by A--M 3.8, i.e.\ $J \subseteq I$; by symmetry $I \subseteq J$.
+
+Localization commutes with finite sums and finite intersections of ideals (A--M 3.4). So localizing both sides of each identity at $\fm$ gives the same identity for the ideals $\fa_\fm, \fb_\fm, \fc_\fm$ of $A_\fm$. It is enough to prove the identities in $A_\fm$.
+
+\emph{The local case.} $A_\fm$ is a DVR, so its ideals form a chain. By symmetry in $\fb, \fc$ we may assume $\fb_\fm \subseteq \fc_\fm$. Then $\fb_\fm + \fc_\fm = \fc_\fm$, $\fa_\fm \cap \fb_\fm \subseteq \fa_\fm \cap \fc_\fm$ and $\fa_\fm + \fb_\fm \subseteq \fa_\fm + \fc_\fm$, so
+\begin{align*}
+  \fa_\fm \cap (\fb_\fm + \fc_\fm) &= \fa_\fm \cap \fc_\fm = (\fa_\fm \cap \fb_\fm) + (\fa_\fm \cap \fc_\fm), \\
+  \fa_\fm + (\fb_\fm \cap \fc_\fm) &= \fa_\fm + \fb_\fm = (\fa_\fm + \fb_\fm) \cap (\fa_\fm + \fc_\fm). \qedhere
+\end{align*}
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 9.9
+%==========================================================================
+
+\begin{problem}[Chinese Remainder Theorem]
+Let $\fa_1, \dots, \fa_n$ be ideals and $x_1, \dots, x_n$ elements in a Dedekind domain $A$. Then the system of congruences $x \equiv x_i \pmod{\fa_i}$ $(1 \le i \le n)$ has a solution $x$ in $A$ if and only if $x_i \equiv x_j \pmod{\fa_i + \fa_j}$ whenever $i \neq j$.
+\end{problem}
+
+\begin{solution}
+\emph{Necessity.} If $x$ is a solution, then $x_i - x_j = (x_i - x) + (x - x_j) \in \fa_i + \fa_j$.
+
+\emph{Sufficiency.} Induct on $n$. For $n = 1$ take $x = x_1$.
+
+For $n = 2$ (this case works in any ring): write $x_1 - x_2 = a_1 - a_2$ with $a_i \in \fa_i$. Then $x := x_1 - a_1 = x_2 - a_2$ works.
+
+Let $n \ge 3$. The hypotheses for $x_1, \dots, x_{n-1}$ hold, so by induction there is $y$ with $y \equiv x_i \pmod{\fa_i}$ for $i < n$. Put $\fb = \fa_1 \cap \dots \cap \fa_{n-1}$. Since $y \equiv x_i \pmod{\fa_i}$ for $i<n$, an element $x$ satisfies the first $n-1$ congruences iff $x \equiv y \pmod{\fb}$. So we need $x$ with
+\[
+  x \equiv y \pmod{\fb}, \qquad x \equiv x_n \pmod{\fa_n},
+\]
+and by the case $n = 2$ it suffices that $y - x_n \in \fb + \fa_n$.
+
+For each $i < n$,
+\[
+  y - x_n = (y - x_i) + (x_i - x_n) \in \fa_i + (\fa_i + \fa_n) = \fa_i + \fa_n ,
+\]
+so $y - x_n \in \bigcap_{i<n} (\fa_n + \fa_i)$. The second identity of Problem 9.8, applied repeatedly, gives
+\[
+  \fa_n + (\fa_1 \cap \dots \cap \fa_{n-1}) = (\fa_n + \fa_1) \cap \big(\fa_n + (\fa_2 \cap \dots \cap \fa_{n-1})\big) = \dots = \bigcap_{i<n} (\fa_n + \fa_i).
+\]
+Hence $y - x_n \in \fa_n + \fb$, as needed.
+\end{solution}
+
+\newpage
+
+% Chapter 10 exercises.
+\renewcommand{\thetheorem}{10.\arabic{theorem}}
+\setcounter{theorem}{1}
+
+%==========================================================================
+%  PROBLEM 10.2
+%==========================================================================
+
+\begin{problem}
+(Setup of Exercise 1.) Let $p$ be a prime, $\alpha_n : \Z/p\Z \to \Z/p^n\Z$ the injection with $\alpha_n(1) = p^{n-1}$, and $\alpha : A \to B$ the direct sum of all the $\alpha_n$, where $A$ is a countable direct sum of copies of $\Z/p\Z$ and $B$ is the direct sum of the $\Z/p^n\Z$.
+
+Let $A_n = \alpha^{-1}(p^n B)$ and consider the exact sequence
+\[
+  0 \to A_n \to A \to A/A_n \to 0 .
+\]
+Show that $\varprojlim$ is not right exact, and compute $\varprojlim^1 A_n$.
+\end{problem}
+
+\begin{solution}
+Index the summands by $k \ge 1$, so $A = \bigoplus_{k \ge 1} \Z/p\Z$, $B = \bigoplus_{k \ge 1} \Z/p^k\Z$ and $\alpha(a)_k = p^{k-1} a_k$.
+
+\emph{Computing $A_n$.} We have $a \in A_n$ iff $p^{k-1} a_k \in p^n(\Z/p^k\Z)$ for every $k$.
+\begin{itemize}
+  \item For $k > n$ this always holds, since $k - 1 \ge n$.
+  \item For $k \le n$ we have $p^n(\Z/p^k\Z) = 0$, and $p^{k-1} a_k = 0$ in $\Z/p^k\Z$ iff $p \mid a_k$, i.e.\ $a_k = 0$ in $\Z/p\Z$.
+\end{itemize}
+So $A_n = \{ a \in A : a_k = 0 \text{ for } k \le n \}$. Taking the first $n$ coordinates gives $A/A_n \cong (\Z/p\Z)^n$, and the map $A/A_{n+1} \to A/A_n$ becomes ``drop the last coordinate''.
+
+\emph{$\varprojlim$ is not right exact.} The sequences above form an exact sequence of inverse systems $0 \to (A_n) \to (A) \to (A/A_n) \to 0$, where $(A_n)$ has the inclusions $A_{n+1} \subseteq A_n$ and $(A)$ is constant with identity maps. Taking limits:
+\begin{itemize}
+  \item $\varprojlim A_n = \bigcap_n A_n = 0$;
+  \item $\varprojlim A = A$;
+  \item $\varprojlim A/A_n$ consists of sequences $(u_n)$, $u_n \in (\Z/p\Z)^n$, with $u_{n+1}$ truncating to $u_n$. These are the same as infinite sequences, so $\varprojlim A/A_n = \prod_{k \ge 1} \Z/p\Z$.
+\end{itemize}
+The induced map $A \to \prod_{k\ge1} \Z/p\Z$ sends $a$ to its sequence of truncations, i.e.\ it is the inclusion $\bigoplus_k \Z/p\Z \subseteq \prod_k \Z/p\Z$. It is not surjective: $(1,1,1,\dots)$ is not in the image. So
+\[
+  0 \to \varprojlim A_n \to \varprojlim A \to \varprojlim A/A_n \to 0
+\]
+is not exact on the right, and $\varprojlim$ is not right exact.
+
+\emph{Computing $\varprojlim^1 A_n$.} A short exact sequence of inverse systems gives the exact sequence (A--M, after 10.2)
+\[
+  0 \to \varprojlim A_n \to \varprojlim A \to \varprojlim A/A_n \to \varprojlim\nolimits^1 A_n \to \varprojlim\nolimits^1 A \to \varprojlim\nolimits^1 A/A_n \to 0 .
+\]
+The system $(A)$ has surjective transition maps, so $\varprojlim^1 A = 0$. Hence
+\[
+  \varprojlim\nolimits^1 A_n \cong \operatorname{coker}\big(A \to \varprojlim A/A_n\big) = \prod_{k \ge 1} \Z/p\Z \Big/ \bigoplus_{k \ge 1} \Z/p\Z ,
+\]
+which is nonzero.
+\end{solution}
+
+\newpage
+
+\setcounter{theorem}{3}
+
+%==========================================================================
+%  PROBLEM 10.4
+%==========================================================================
+
+\begin{problem}
+Let $A$ be a Noetherian ring, $\fa$ an ideal and $\hat A$ the $\fa$-adic completion. For any $x \in A$ let $\hat x$ be the image of $x$ in $\hat A$. Show that $x$ not a zero-divisor in $A$ implies $\hat x$ not a zero-divisor in $\hat A$. Does this imply that if $A$ is an integral domain then $\hat A$ is an integral domain?
+\end{problem}
+
+\begin{solution}
+\emph{The implication.} $x$ is not a zero-divisor exactly when
+\[
+  0 \to A \xrightarrow{\;x\;} A
+\]
+is exact. Since $A$ is Noetherian, $\hat A$ is a flat $A$-module (A--M 10.14), so
+\[
+  0 \to \hat A \otimes_A A \xrightarrow{\;1 \otimes x\;} \hat A \otimes_A A
+\]
+is exact. Identify $\hat A \otimes_A A$ with $\hat A$ via $b \otimes a \mapsto b \hat a$. Then $1 \otimes x$ sends $b \otimes a \mapsto b \otimes xa \mapsto b\,\hat x\,\hat a$, so it becomes multiplication by $\hat x$ on $\hat A$. This map is injective, so $\hat x$ is not a zero-divisor.
+
+\emph{The question: no.} The argument only covers elements of the form $\hat x$, and $\hat A$ has many more elements. Here is a Noetherian domain whose completion is not a domain.
+
+Let $k$ be a field with $\operatorname{char} k \neq 2$ (e.g.\ $k = \Q$). Let $B = k[x,y]$, $\fm = (x,y)$, $f = y^2 - x^2 - x^3$, and $A = B/(f)$ with $\fa = \fm A$.
+
+\emph{$A$ is a domain.} $f$ is monic of degree $2$ in $y$ over $k[x]$. A factor of $y$-degree $0$ divides the leading coefficient $1$, so it is a unit. So a nontrivial factorization has two factors of $y$-degree $1$, and after scaling by units of $k$, $f = (y - r)(y - s)$ with $r, s \in k[x]$. Comparing coefficients, $r + s = 0$ and $rs = -x^2 - x^3$, so $r^2 = x^2 + x^3$ and $2 \deg r = 3$, impossible. So $f$ is irreducible in the UFD $B$, $(f)$ is prime, and $A$ is a domain.
+
+\emph{The completion.} The $\fm$-adic completion of $B$ is $\hat B = k[[x,y]]$, since $B/\fm^n$ is the space of polynomials of degree $< n$. Completion is exact on finitely generated $B$-modules (A--M 10.12), so $0 \to B \xrightarrow{f} B \to A \to 0$ gives
+\[
+  0 \to \hat B \xrightarrow{\;f\;} \hat B \to \hat A \to 0 .
+\]
+Here the completion of the $B$-module $A$ is taken for the filtration $\fm^n A = \fa^n$, so it is the $\fa$-adic completion of $A$. The map $\hat B \to \hat A$ is the inverse limit of the ring maps $B/\fm^n \to A/\fa^n$, so it is a ring map. Hence $\hat A \cong k[[x,y]]/(f)$ as rings.
+
+\emph{$\hat A$ has zero-divisors.} Since $2 \in k^\times$, there is $u = \sum_{n \ge 0} c_n x^n \in k[[x]]$ with $u^2 = 1 + x$: take $c_0 = 1$, $c_1 = \tfrac12$, and for $n \ge 2$ solve $2c_n + \sum_{0 < i < n} c_i c_{n-i} = 0$ for $c_n$. Then in $k[[x,y]]$
+\[
+  f = y^2 - x^2 u^2 = (y - xu)(y + xu) .
+\]
+For a nonzero power series $g$ let $\operatorname{ord} g$ be the least total degree of a term of $g$. Since $k[x,y]$ is a domain, the lowest-degree parts multiply to a nonzero product, so $\operatorname{ord}(gh) = \operatorname{ord} g + \operatorname{ord} h$. Now $\operatorname{ord} f = 2$ (lowest part $y^2 - x^2$) and $\operatorname{ord}(y \pm xu) = 1$ (lowest part $y \pm x$). If $y \pm xu = fg$, then $1 = 2 + \operatorname{ord} g$, which is impossible. So the images of $y - xu$ and $y + xu$ in $\hat A$ are nonzero, while their product is the image of $f$, which is $0$. Hence $\hat A$ is not an integral domain, although $A$ is.
+\end{solution}
+
+\end{document}

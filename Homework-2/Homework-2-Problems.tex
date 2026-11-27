@@ -1,0 +1,216 @@
+% MA 811, Homework 2.  Exercises 1-6 of Dummit & Foote, Sec. 15.3, p. 675.
+% \topicname, \myname, \myrollnumber go before \usepackage{nirav}.
+
+\documentclass[11pt]{article}
+
+\newcommand{\topicname}{MA 811: Homework 2}
+\newcommand{\myname}{Nirav Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+
+\usepackage{nirav}
+
+\DeclareMathOperator{\Frac}{Frac}
+\DeclareMathOperator{\Spec}{Spec}
+
+% Match Dummit & Foote's numbering of the exercises.
+\renewcommand{\thetheorem}{\arabic{theorem}}
+\setcounter{theorem}{0}
+
+\title{\topicname}
+\author{\myname\ifdefined\myrollnumber\ (\myrollnumber)\fi}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+%==========================================================================
+%  PROBLEM 1
+%==========================================================================
+
+\begin{problem}
+Use the fact that a U.F.D.\ is integrally closed to prove that the Gaussian integers, $\Z[i]$, is the ring of integers in $\Q(i)$.
+\end{problem}
+
+\begin{solution}
+The ring of integers of $\Q(i)$ is the integral closure of $\Z$ in $\Q(i)$, so the claim is that this closure is $\Z[i]$.
+
+\emph{$\Z[i]$ is a U.F.D.} It is Euclidean for $N(a+bi) = a^2+b^2$: given $\alpha, \beta \in \Z[i]$ with $\beta \neq 0$, round the real and imaginary parts of $\alpha/\beta \in \Q(i)$ to nearest integers to get $\gamma \in \Z[i]$ with $|\alpha/\beta - \gamma| \le \tfrac{1}{\sqrt2}$. Then $\rho := \alpha - \gamma\beta$ lies in $\Z[i]$ and
+\[
+  N(\rho) = N(\beta)\,|\alpha/\beta - \gamma|^2 \le \tfrac12 N(\beta) < N(\beta).
+\]
+Euclidean gives P.I.D.\ gives U.F.D.
+
+\emph{$\Frac(\Z[i]) = \Q(i)$.} One inclusion holds because $\Q(i)$ is a field containing $\Z[i]$. For the other, put $p, q \in \Q$ over a common denominator: if $p = a/n$ and $q = b/n$ with $a, b, n \in \Z$ and $n \neq 0$, then $p+qi = (a+bi)/n \in \Frac(\Z[i])$.
+
+\emph{$\Z[i]$ lies in the integral closure.} As a $\Z$-module, $\Z[i] = \Z\cdot 1 + \Z\cdot i$ is finitely generated, and a ring that is a finitely generated module over a subring is integral over it.
+
+\emph{The closure lies in $\Z[i]$.} Let $\alpha \in \Q(i)$ be integral over $\Z$. Its monic equation has coefficients in $\Z \subseteq \Z[i]$, so $\alpha$ is integral over $\Z[i]$ as well, and $\alpha$ lies in $\Q(i) = \Frac(\Z[i])$. A U.F.D.\ is integrally closed in its fraction field, so $\alpha \in \Z[i]$.
+
+The two inclusions give the ring of integers of $\Q(i)$ as $\Z[i]$.
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 2
+%==========================================================================
+
+\begin{problem}
+Suppose $k$ is a field and let $t = \bar x/\bar y$ in the field of fractions of the integral domain $R = k[x,y]/(x^2 - y^3)$. Prove that $K = k(t)$ is the fraction field of $R$ and $k[t]$ is the integral closure of $R$ in $K$.
+\end{problem}
+
+\begin{solution}
+The relation $x^2 = y^3$ is what one gets by substituting $x = u^3$, $y = u^2$, so start there. Let
+\[
+  \varphi : k[x,y] \longrightarrow k[u], \qquad \varphi(x) = u^3, \quad \varphi(y) = u^2 ,
+\]
+so $\varphi(x^2-y^3) = u^6 - u^6 = 0$. In fact $\ker\varphi$ is exactly $(x^2-y^3)$: that polynomial is monic of degree $2$ in $x$ over $k[y]$, so division in $k[y][x]$ writes any $f$ as
+\[
+  f = q\,(x^2-y^3) + x\,h(y) + g(y), \qquad q \in k[x,y],\ g,h \in k[y],
+\]
+and $\varphi(f) = u^3h(u^2) + g(u^2)$ has its first term in odd degrees and its second in even degrees. So $\varphi(f) = 0$ forces $h = g = 0$. Hence
+\[
+  R \;\cong\; k[u^2, u^3] \;\subseteq\; k[u],
+\]
+and in particular $R$ is a domain, since it embeds in $k[u]$.
+
+Under this isomorphism $\bar x = u^3$ and $\bar y = u^2$, so $t = \bar x/\bar y = u$. Concretely,
+\[
+  t^2 = \frac{\bar x^2}{\bar y^2} = \frac{\bar y^3}{\bar y^2} = \bar y, \qquad t^3 = t\cdot t^2 = \bar x,
+\]
+so $R = k[t^2, t^3] \subseteq k[t]$, and $k[t] = k[u]$ is a polynomial ring in one variable. The two fraction fields are now squeezed together: $t \in \Frac(R)$ gives $k(t) \subseteq \Frac(R)$, and $R \subseteq k[t]$ gives $\Frac(R) \subseteq k(t)$. So $\Frac(R) = k(t) = K$, which is the first assertion.
+
+For the second, $t$ is a root of the monic $T^2 - \bar y \in R[T]$, so $t$ is integral over $R$ and hence so is every element of $R[t] = k[t]$. That puts $k[t]$ inside the integral closure of $R$ in $K$. For the reverse, take $\alpha \in K$ integral over $R$; the same monic equation makes it integral over the larger ring $k[t]$, and $\alpha$ lies in $K = k(t) = \Frac(k[t])$. As a polynomial ring over a field, $k[t]$ is a U.F.D., hence integrally closed in its fraction field, so $\alpha \in k[t]$. Therefore the integral closure of $R$ in $K$ is
+\[
+  k[t] = k\!\left[\bar x/\bar y\right].
+\]
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 3
+%==========================================================================
+
+\begin{problem}
+Suppose $k$ is a field and $i$ and $j$ are relatively prime positive integers. Find the normalization of the integral domain $R = k[x,y]/(x^i - y^j)$.
+\end{problem}
+
+\begin{solution}
+The answer is a polynomial ring in one variable, and the argument is Problem 2 with $2, 3$ replaced by $i, j$. Set
+\[
+  \varphi : k[x,y] \longrightarrow k[u], \qquad \varphi(x) = u^{\,j}, \quad \varphi(y) = u^{\,i},
+\]
+so $\varphi(x^i - y^j) = 0$. Since $x^i - y^j$ is monic of degree $i$ in $x$ over $k[y]$, division leaves a remainder
+\[
+  r = \sum_{a'=0}^{i-1}\sum_{b' \ge 0} c_{a'b'}\,x^{a'}y^{b'}, \qquad c_{a'b'} \in k \text{ almost all } 0,
+  \qquad\text{with}\qquad
+  \varphi(r) = \sum_{a',b'} c_{a'b'}\,u^{\,a'j+b'i}.
+\]
+The exponents here are pairwise distinct, which is where coprimality enters: if $a'j+b'i = a''j+b''i$ then $i \mid (a'-a'')j$, so $i \mid a'-a''$, and $0 \le a',a'' < i$ forces $a' = a''$ and then $b' = b''$. So $\varphi(r) = 0$ only for $r = 0$, giving $\ker\varphi = (x^i-y^j)$ and
+\[
+  R \;\cong\; k[u^i,u^j] \;\subseteq\; k[u],
+\]
+a domain. (In particular $x^i - y^j$ is irreducible.)
+
+Now $\bar x = u^j$ and $\bar y = u^i$, and coprimality also puts $u$ itself within reach: choose $a,b \in \Z$ with $ai+bj = 1$ and set
+\[
+  t := \bar x^{\,b}\bar y^{\,a} = u^{\,jb+ia} = u,
+\]
+where negative exponents do no harm because we are working in the field $\Frac(R)$. So $R = k[t^{\,i}, t^{\,j}] \subseteq k[t]$ with $k[t] = k[u]$ a polynomial ring, and, exactly as in Problem 2, $t \in \Frac(R)$ and $R \subseteq k[t]$ force
+\[
+  \Frac(R) = k(t) =: K .
+\]
+Since $t$ is a root of the monic $T^{\,i} - \bar y \in R[T]$, every element of $R[t] = k[t]$ is integral over $R$, so $k[t]$ sits inside the normalization. Conversely $k[t]$ is a U.F.D., hence integrally closed in $\Frac(k[t]) = K$, and anything in $K$ integral over $R$ is integral over $k[t]$; so nothing outside $k[t]$ can appear. The normalization of $R$ is therefore
+\[
+  k[t] = k\!\left[\bar x^{\,b}\bar y^{\,a}\right], \qquad ai+bj = 1 .
+\]
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 4
+%==========================================================================
+
+\begin{problem}
+Suppose $k$ is a field and let $P$ be the ideal $(y^2 - x^3 - x^2)$ in the polynomial ring $k[x,y]$. Prove that $P$ is a prime ideal and find the normalization of the integral domain $R = k[x,y]/P$.
+\end{problem}
+
+\begin{solution}
+Write $f := y^2 - x^3 - x^2$.
+
+\emph{$P$ is prime.} $f$ is monic in $y$ over $k[x]$, hence primitive, so by Gauss's Lemma it is enough to see that $f$ is irreducible in $k(x)[y]$. A quadratic is reducible only if it has a root, so it is enough that $x^3+x^2 = x^2(x+1)$ is not a square in $k(x)$. If $\psi^2 = x^2(x+1)$, then $(\psi/x)^2 = x+1$; writing $\psi/x = p/q$ in lowest terms gives $p^2 = (x+1)q^2$, so $q^2 \mid p^2$ and $q$ is a unit, leaving $p^2 = c(x+1)$ with $c \in k^\times$ and hence $2\deg p = 1$. Nothing in this depends on the characteristic. So $f$ is irreducible, $P = (f)$ is prime, and $R$ is a domain.
+
+\emph{The normalization.} Follow the hint and adjoin the slope $\bar y/\bar x$. First, it makes sense: if $0 \neq g(x) \in P$ then $g = hf$ with $\deg_y(hf) \ge 2$, which is absurd, so $P \cap k[x] = 0$. Hence $k[x]$ embeds in $R$, so $\bar x$ is transcendental over $k$ and in particular $\bar x \neq 0$. Set $t := \bar y/\bar x \in \Frac(R)$ and square it:
+\[
+  t^2 = \frac{\bar y^2}{\bar x^2} = \frac{\bar x^3 + \bar x^2}{\bar x^2} = \bar x + 1 .
+\]
+So $\bar x = t^2 - 1$ and $\bar y = t\bar x = t^3 - t$, giving $R = k[t^2-1,\ t^3-t] \subseteq k[t]$. Also $t$ is transcendental over $k$, since $\bar x = t^2-1$ is, so $k[t]$ is a genuine polynomial ring. As in Problem 2, $t \in \Frac(R)$ and $R \subseteq k[t]$ give $\Frac(R) = k(t) =: K$.
+
+Now $t$ is a root of the monic $T^2 - (\bar x+1) \in R[T]$, so every element of $R[t] = k[t]$ is integral over $R$; and $k[t]$, being a U.F.D., is integrally closed in $\Frac(k[t]) = K$, so it swallows anything in $K$ integral over $R$. The normalization of $R$ is therefore
+\[
+  \boxed{\ k[t] = k\!\left[\bar y/\bar x\right] \cong k[T].\ }
+\]
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 5
+%==========================================================================
+
+\begin{problem}
+If $R$ is an integral domain with field of fractions $F$, show that $F$ is a finitely generated $R$-module if and only if $R = F$.
+\end{problem}
+
+\begin{solution}
+If $R = F$ then $F$ is generated by $1$.
+
+Conversely, let $F$ be a finitely generated $R$-module. It is also a ring containing $R$, and a ring finitely generated as a module over a subring is integral over it, so every element of $F$ is integral over $R$. Take $b \in R$ nonzero, so that $1/b \in F$ satisfies
+\[
+  \left(\tfrac1b\right)^{\!n} + c_{n-1}\left(\tfrac1b\right)^{\!n-1} + \dots + c_0 = 0, \qquad c_m \in R .
+\]
+Multiplying by $b^{\,n-1}$ collapses this to
+\[
+  \frac1b = -\left(c_{n-1} + c_{n-2}b + \dots + c_0 b^{\,n-1}\right) \in R .
+\]
+So every nonzero element of $R$ is a unit, $R$ is a field, and $R = F$.
+\end{solution}
+
+\newpage
+
+%==========================================================================
+%  PROBLEM 6
+%==========================================================================
+
+\begin{problem}
+For each of the following give specific rings $R \subseteq S$ and explicit ideals in these rings that exhibit the specified relation:
+\begin{enumerate}[label=(\alph*)]
+  \item an ideal $I$ of $R$ such that $I \neq SI \cap R$ (so the contraction of the extension of an ideal $I$ need not equal $I$);
+  \item a prime ideal $P$ of $R$ such that there is no prime ideal $Q$ of $S$ with $P = Q \cap R$;
+  \item a maximal ideal $M$ of $S$ such that $M \cap R$ is not maximal in $R$.
+\end{enumerate}
+\end{problem}
+
+\begin{solution}
+If $S$ is integral over $R$, then every prime $P$ of $R$ is of the form $Q \cap R$ for some prime $Q$ of $S$, and every maximal ideal $M$ of $S$ has $M \cap R$ maximal in $R$. So parts (b) and (c) need a non-integral extension. 
+% Inverting an element is the quickest way to get one, and it settles all three parts.
+
+\begin{enumerate}[label=(\alph*)]
+
+\item $R = \Z \subseteq S = \Z[\tfrac12]$ and $I = 2\Z$. Then $1 = 2\cdot\tfrac12 \in SI$, so $SI = S$ and
+\[
+  SI \cap R = \Z\!\left[\tfrac12\right] \cap \Z = \Z \neq 2\Z = I .
+\]
+
+\item Same rings, $P = 2\Z$. If $Q$ is a prime of $S$ with $Q \cap R = P$, then $2 \in Q$ and so $1 = 2\cdot\tfrac12 \in Q$, forcing $Q = S$, which is not prime. So no such $Q$ exists. Concretely $\Spec S$ is $(0)$ together with the $pS$ for odd primes $p$, contracting to $(0)$ and the $p\Z$; the prime $2\Z$ is missing.
+
+\item $R = k[x,y] \subseteq S = R_{(x)}$, the localization at $(x)$, and $M = xS$. Any $f/g \in S$ with $f \notin (x)$ is a unit, so $S$ is local with maximal ideal $M$. Its contraction is $(x)$: one inclusion is clear, and if $h \in R$ equals $f/g$ with $f \in (x)$ and $g \notin (x)$, then $hg = f \in (x)$ and primeness of $(x)$ gives $h \in (x)$. But $(x)$ is not maximal in $k[x,y]$, since $k[x,y]/(x) \cong k[y]$ is not a field; explicitly $(x) \subsetneq (x,y) \subsetneq k[x,y]$.
+
+\end{enumerate}
+\end{solution}
+
+\end{document}

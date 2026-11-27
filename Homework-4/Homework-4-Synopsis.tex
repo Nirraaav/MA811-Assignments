@@ -1,0 +1,155 @@
+% MA 811, Homework 4.  Synopsis (at most 4 pages) of my presentation on
+% Atiyah--Macdonald, Ch. 5, Ex. 10: going up, going down, and maps of spectra.
+% \topicname, \myname, \myrollnumber go before \usepackage{nirav}.
+
+\documentclass[11pt]{article}
+
+\newcommand{\topicname}{MA 811: Homework 4}
+\newcommand{\myname}{Nirav Bhattad}
+\newcommand{\myrollnumber}{23B3307}
+
+\usepackage{nirav}
+
+\DeclareMathOperator{\Spec}{Spec}
+\DeclareMathOperator{\Gen}{Gen}
+\newcommand{\fa}{\mathfrak{a}}
+\newcommand{\fb}{\mathfrak{b}}
+\newcommand{\fm}{\mathfrak{m}}
+\newcommand{\fp}{\mathfrak{p}}
+\newcommand{\fq}{\mathfrak{q}}
+\newcommand{\fQ}{\mathfrak{Q}}
+\newcommand{\fs}{f^{*}}
+\newcommand{\GU}{\textsf{GU}}
+\newcommand{\GD}{\textsf{GD}}
+
+\title{Going Up, Going Down, and Maps of Spectra\\[2pt]
+\large Synopsis of my presentation on Atiyah--Macdonald, Chapter 5, Exercise 10}
+\author{\myname\ifdefined\myrollnumber\ (\myrollnumber)\fi}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\section{The problem}
+
+Let $f\colon A\to B$ be a ring map and $\fs\colon \Spec B\to\Spec A$, $\fq\mapsto f^{-1}(\fq)=\fq^c$. Say $f$ has \emph{going up} (\GU) if whenever $\fq$ lies over $\fp$ and $\fp\subseteq\fp'$, some $\fq'\supseteq\fq$ lies over $\fp'$. \emph{Going down} (\GD) is the same with both inclusions reversed. Writing $\fp=\fq^c$, the exercise asks us to prove
+\begin{align*}
+&\text{(a) } \fs \text{ closed} \;\Rightarrow\; \text{(b) } \GU \;\Leftrightarrow\; \text{(c) } \Spec(B/\fq)\to\Spec(A/\fp)\text{ is onto for every }\fq,\\
+&\text{(a$'$) } \fs \text{ open} \;\Rightarrow\; \text{(b$'$) } \GD \;\Leftrightarrow\; \text{(c$'$) } \Spec(B_\fq)\to\Spec(A_\fp)\text{ is onto for every }\fq.
+\end{align*}
+
+\paragraph{Why one should expect this.} In Chapter~5, \GU\ and \GD\ are proved for integral extensions using chains of primes. The exercise asks us to see them as statements about the map $\fs$. The link is that inclusion of primes is a topological relation. For $A=k[x,y]$ and $\fp=(y)$, the point $\fp$ stands for the line $y=0$, and its closure $V(\fp)$ is made of $\fp$ and the points on that line, i.e.\ the primes containing $\fp$. So $\fp\subseteq\fp'$ says that $\fp'$ is in the closure of $\fp$.
+
+In this language, \GU\ at $\fq$ says $\fs(V(\fq))=V(\fq^c)$: every point in the closure of $\fq^c$ comes from a point in the closure of $\fq$. A closed map sends $V(\fq)$ to a closed set containing $\fq^c$, so we should expect closed maps to have \GU. Similarly, \GD\ at $\fq$ says $\fs$ maps the primes inside $\fq$ onto the primes inside $\fq^c$, and these are the points lying in every open set around $\fq$. So we should expect open maps to have \GD. The first guess is right for easy reasons. The second is also right, but needs some algebra.
+
+\paragraph{A convention.} Atiyah--Macdonald define \GD\ through the subring $f(A)$, which only sees primes containing $\ker f$. For $k[x]\to k$, $x\mapsto 0$, that version holds trivially, but $\fq=0$ lies over $(x)$ and nothing lies over $0$, so (c$'$) fails. So in \GD\ I let $\fp'$ be any prime of $A$, as in the Stacks Project. For \GU\ the two readings agree.
+
+\section{The dictionary, and part (i)}
+
+In a topological space, say $x'$ is a \emph{specialisation} of $x$, and $x$ a \emph{generalisation} of $x'$, if $x'\in\overline{\{x\}}$. Let $\Gen(x)$ be the set of generalisations of $x$. A closed set containing $x$ contains $\overline{\{x\}}$, so closed sets are stable under specialisation. If $U$ is open and $x'\in U\cap\overline{\{x\}}$, then $U$ is an open set around a point of $\overline{\{x\}}$, so it meets $\{x\}$, i.e.\ $x\in U$. So open sets are stable under generalisation.
+
+Now let $R$ be a ring and $\fp\in\Spec R$. We claim that $\overline{\{\fp\}}=V(\fp)$ and
+\[
+\Gen(\fp)=\{\fp''\in\Spec R:\fp''\subseteq\fp\}=\bigcap_{r\notin\fp}D(r).
+\]
+Indeed, a closed set $V(\fa)$ contains $\fp$ iff $\fa\subseteq\fp$, and then $V(\fa)\supseteq V(\fp)$. Since $V(\fp)$ is one of these sets, it is the smallest, so it is the closure. Hence $\fp\in\overline{\{\fp''\}}$ iff $\fp''\subseteq\fp$. Finally, $\fp''$ lies in $D(r)$ for every $r\notin\fp$ iff $R\setminus\fp\subseteq R\setminus\fp''$, that is, iff $\fp''\subseteq\fp$.
+
+Now fix $\fq\in\Spec B$ and $\fp=\fq^c$. Since $f(\fp)\subseteq\fq$ and $f(A\setminus\fp)\subseteq B\setminus\fq$, $f$ induces maps
+\[
+\bar f\colon A/\fp\to B/\fq,\ \ a+\fp\mapsto f(a)+\fq,
+\qquad
+f_\fq\colon A_\fp\to B_\fq,\ \ a/s\mapsto f(a)/f(s).
+\]
+Let $\pi_A,\pi_B$ be the quotient maps and $\lambda_A,\lambda_B$ the localisation maps. Then $\bar f\pi_A=\pi_B f$ and $f_\fq\lambda_A=\lambda_B f$. Recall (A--M 1.1, 3.11) the bijections $V(\fq)\to\Spec(B/\fq)$, $\fq'\mapsto\fq'/\fq$, and $\Gen(\fq)\to\Spec(B_\fq)$, $\fq'\mapsto\fq'B_\fq$, both inverted by taking preimages in $B$; similarly for $A$ and $\fp$.
+
+\begin{lemma}\label{lem:maps}
+For $\fq'\supseteq\fq$ we have $\bar f^{-1}(\fq'/\fq)=f^{-1}(\fq')/\fp$, and for $\fq'\subseteq\fq$ we have $f_\fq^{-1}(\fq'B_\fq)=f^{-1}(\fq')A_\fp$. So, under the bijections above, the maps in (c) and (c$'$) are just $\fs$ restricted to $V(\fq)\to V(\fp)$ and to $\Gen(\fq)\to\Gen(\fp)$. Quotients look up, localisations look down.
+\end{lemma}
+
+\begin{proof}
+A prime of $A/\fp$ is determined by its preimage under $\pi_A$, and
+\[
+\pi_A^{-1}\bigl(\bar f^{-1}(\fq'/\fq)\bigr)=f^{-1}\bigl(\pi_B^{-1}(\fq'/\fq)\bigr)=f^{-1}(\fq').
+\]
+The same computation with $\lambda_A,\lambda_B$ in place of $\pi_A,\pi_B$ gives the second claim.
+\end{proof}
+
+\begin{theorem}
+(b)$\Leftrightarrow$(c), (b$'$)$\Leftrightarrow$(c$'$), and (a)$\Rightarrow$(b).
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:maps}, $\Spec(B/\fq)\to\Spec(A/\fp)$ is onto iff every prime $\fp'\supseteq\fq^c$ equals $f^{-1}(\fq')$ for some $\fq'\supseteq\fq$. This is \GU\ for this $\fq$, and since in \GU\ the prime $\fp$ must be $\fq^c$, asking this for every $\fq$ is the same as \GU. The proof of (b$'$)$\Leftrightarrow$(c$'$) is the same, with primes inside $\fq$ in place of primes containing $\fq$.
+
+For (a)$\Rightarrow$(b), let $\fq$ lie over $\fp$ and let $\fp\subseteq\fp'$. The set $V(\fq)$ is closed, so $\fs(V(\fq))$ is closed. It contains $\fs(\fq)=\fp$, so it contains $\overline{\{\fp\}}=V(\fp)$, and in particular it contains $\fp'$. So $\fp'=f^{-1}(\fq')$ for some $\fq'\in V(\fq)$, that is, for some $\fq'\supseteq\fq$.
+\end{proof}
+
+\section{Part (ii): open implies going down}
+
+\paragraph{Why the same idea fails.} Let $\fq$ lie over $\fp$ and let $\fp'\subseteq\fp$. For each $t\notin\fq$, $D(t)$ is an open set containing $\fq$. So $\fs(D(t))$ is open and contains $\fp$, and hence contains $\fp'$. This gives a prime $\fq_t$ over $\fp'$ with $t\notin\fq_t$. But $\fq_t$ depends on $t$, and we want one prime $\fq'$ over $\fp'$ that avoids every $t\notin\fq$, i.e.\ with $\fq'\subseteq\fq$. In symbols, we know $\Gen(\fp)\subseteq\bigcap_{t\notin\fq}\fs(D(t))$ but want $\Gen(\fp)\subseteq\fs\bigl(\bigcap_{t\notin\fq}D(t)\bigr)=\fs(\Gen\fq)$, and the image of an intersection can be smaller than the intersection of the images. In part (i) this did not come up, because $\overline{\{\fq\}}$ is closed, while $\Gen(\fq)$ is usually not open.
+
+\paragraph{Topology alone is not enough.} Let $T'=\{\eta,s\}$ with open sets $\varnothing$, $\{\eta\}$, $T'$, so $s$ is a specialisation of $\eta$. Let $T=\{y,y_1,y_2,\dots\}$, and call $U\subseteq T$ open if either $y\notin U$, or $y\in U$ and $U$ contains all but finitely many $y_n$. This is a topology: unions are clearly fine, and a finite intersection of cofinite sets is cofinite. Put $g(y)=s$ and $g(y_n)=\eta$. Then $g$ is continuous, as $g^{-1}(\{\eta\})=\{y_1,y_2,\dots\}$ is open, and open, as a nonempty open set maps to $\{\eta\}$ or (if it contains $y$, hence some $y_n$) onto $T'$. But each $\{y_n\}$ is closed, so $\Gen(y)=\{y\}$, and the generalisation $\eta$ of $g(y)=s$ does not lift. So the proof has to use something about rings.
+
+\paragraph{The algebraic input.} For a ring map $g\colon A\to C$ and an ideal $\fa$ of $A$, write $\fa^{ec}=g^{-1}(g(\fa)C)$. Always $\fa\subseteq\fa^{ec}$.
+
+\begin{proposition}[A--M 3.16]\label{prop:316}
+A prime $\fp$ of $A$ is the contraction of a prime of $C$ iff $\fp^{ec}=\fp$.
+\end{proposition}
+
+\begin{proof}
+If $\fp=g^{-1}(\fQ)$, then $g(\fp)C\subseteq\fQ$, so $\fp^{ec}\subseteq g^{-1}(\fQ)=\fp$. Conversely, let $\fp^{ec}=\fp$ and let $S=g(A\setminus\fp)$, a multiplicative subset of $C$. If $g(s)\in g(\fp)C$ with $s\notin\fp$, then $s\in\fp^{ec}=\fp$, which is false; so $S\cap g(\fp)C=\varnothing$. Hence the ideal of $S^{-1}C$ generated by $g(\fp)$ is proper: its elements are $x/\sigma$ with $x\in g(\fp)C$ and $\sigma\in S$, and if $x/\sigma=1$ then $\tau x=\tau\sigma$ for some $\tau\in S$, which puts $\tau\sigma$ in $S\cap g(\fp)C$. Take a maximal ideal of $S^{-1}C$ containing this ideal, and let $\fQ$ be its preimage in $C$. Then $\fQ\supseteq g(\fp)$ and $\fQ\cap S=\varnothing$, so $g^{-1}(\fQ)=\fp$.
+\end{proof}
+
+\begin{theorem}
+If $\fs(D(t))$ is open for every $t\in B$ (in particular, if $\fs$ is open), then $f$ has \GD.
+\end{theorem}
+
+\begin{proof}
+Let $\fq$ lie over $\fp$ and let $\fp'\subseteq\fp$ be a prime. Let $g=\lambda_B f\colon A\to B_\fq$, $a\mapsto f(a)/1$. Each prime of $B_\fq$ is $\fq'B_\fq$ for a unique $\fq'\subseteq\fq$, and $g^{-1}(\fq'B_\fq)=f^{-1}(\fq')$. So we need a prime of $B_\fq$ whose preimage under $g$ is $\fp'$. By Proposition~\ref{prop:316}, it is enough to show that $g^{-1}(g(\fp')B_\fq)\subseteq\fp'$.
+
+\emph{Step 1: one denominator is enough.} Let $a\in A$ with $g(a)\in g(\fp')B_\fq$. Writing $g(a)$ as a finite sum of terms $(f(x_i)/1)(b_i/s_i)$ with $x_i\in\fp'$, $s_i\notin\fq$, and using the common denominator $s=s_1\cdots s_n\notin\fq$, we get
+\[
+\frac{f(a)}{1}=\frac{1}{s}\sum_{i=1}^n f(x_i)b_i\quad\text{in }B_\fq,\qquad x_i\in\fp',\ b_i\in B.
+\]
+By the definition of equality in $B_\fq$, there is $u\notin\fq$ with $u\bigl(sf(a)-\sum_i f(x_i)b_i\bigr)=0$ in $B$. Put $t=us$. Then $t\notin\fq$, since $\fq$ is prime. In $B_t$ we get
+\[
+\frac{f(a)}{1}=\frac{us\,f(a)}{t}=\frac{1}{t}\sum_{i=1}^n uf(x_i)b_i=\sum_{i=1}^n \frac{f(x_i)}{1}\cdot\frac{ub_i}{t}.
+\]
+So with $h\colon A\to B_t$, $a\mapsto f(a)/1$, we have $a\in h^{-1}(h(\fp')B_t)$.
+
+\emph{Step 2: use openness.} The primes of $B_t$ are the $\fq''B_t$ with $\fq''\in D(t)$, and $h^{-1}(\fq''B_t)=f^{-1}(\fq'')$. So the image of $\Spec B_t\to\Spec A$ is $\fs(D(t))$. As $\fq\in D(t)$, this open set contains $\fp$, hence its generalisation $\fp'$. So $\fp'$ is the preimage under $h$ of a prime of $B_t$.
+
+\emph{Step 3.} By Step 2 and Proposition~\ref{prop:316} for $h$, we get $h^{-1}(h(\fp')B_t)=\fp'$. By Step 1, $a\in\fp'$. As $a$ was arbitrary, $g^{-1}(g(\fp')B_\fq)\subseteq\fp'$, which finishes the proof.
+\end{proof}
+
+This is the book's hint done by hand: $B_\fq=\varinjlim_{t\notin\fq}B_t$, and by A--M Ch.~3, Ex.~26, $\fs(\Gen\fq)=\bigcap_{t\notin\fq}\fs(D(t))$, which is what was missing above.
+
+\section{The converses}
+
+\paragraph{\GD\ does not imply open.} Take $\Z\hookrightarrow\Q$. Nothing lies below $(0)$, so \GD\ holds trivially. But the image $\{(0)\}$ is not open, since the nonempty open sets of $\Spec\Z$ are unions of sets $D(n)$ with $n\neq0$, and each $D(n)$ is infinite. (For $f$ of finite presentation the converse holds, by Chevalley's theorem.)
+
+\paragraph{\GU\ implies closed, for every $f$.} \GU\ alone only makes $\fs(V(\fb))$ stable under specialisation, which is not enough (the maximal ideals of $\Z$ form such a set, and it is not closed). So we show directly that $\fs(V(\fb))=V(\fa)$, where $\fa=f^{-1}(\fb)$. The inclusion $\subseteq$ is clear. For $\supseteq$, let $\fp\supseteq\fa$. By Zorn's lemma, $\fp$ contains a prime $\fp_0$ that is minimal over $\fa$. Let $g\colon A\to C=B/\fb$, so $\ker g=\fa\subseteq\fp_0$ and $0\notin T=g(A\setminus\fp_0)$. So $T^{-1}C\neq0$, and a maximal ideal of $T^{-1}C$ has preimage a prime $\fQ$ of $C$ with $\fQ\cap T=\varnothing$. Then $g^{-1}(\fQ)$ is a prime with $\fa\subseteq g^{-1}(\fQ)\subseteq\fp_0$, so it equals $\fp_0$ by minimality. So some $\fq_0\supseteq\fb$ lies over $\fp_0$, and \GU\ for $\fp_0\subseteq\fp$ gives $\fq\supseteq\fq_0\supseteq\fb$ over $\fp$.
+
+\paragraph{Examples.} Integral maps are closed (use lying over for $A/f^{-1}(\fb)\hookrightarrow B/\fb$), and flat maps have \GD\ (A--M Ch.~5, Ex.~11). The map $A\to A[x]$ is open, since $\fs\bigl(D(\sum a_ix^i)\bigr)=\bigcup_i D(a_i)$ (for $\supseteq$, use the prime $\fp A[x]$).
+
+\begin{center}
+\small
+\begin{tabular}{lcccc}
+\toprule
+$f$ & closed & \GU & open & \GD\\
+\midrule
+$k[x]\to k$, $x\mapsto 0$ & yes & yes & no & no\\
+$\Z\to\Q$ & no & no & no & yes\\
+$k[x]\to k[x]\times k$, $a\mapsto(a,a(0))$ & yes & yes & no & no\\
+$\Z\to\Z[x]$ & no & no & yes & yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In the third row, $k[x]\times0$ lies over $(x)$ but is a minimal prime, so nothing below it lies over $0$. In the last row, $(2x-1)$ lies over $(0)$ as $\Z[x]/(2x-1)\cong\Z[\tfrac12]$, but no prime containing it contains $2$, as $1=2x-(2x-1)$.
+
+\paragraph{References.} M.~Atiyah and I.~Macdonald, \emph{Introduction to Commutative Algebra}, Ch.~3 and 5. The Stacks Project, ``Going up and going down''.
+
+\end{document}
